@@ -1,11 +1,11 @@
-/* Hell/Dunkel-Umschalter. Startwert: Systemeinstellung, Auswahl wird gemerkt. */
+/* Hell/Dunkel-Umschalter. Startwert: dunkel, Auswahl wird gemerkt. */
 (function(){
   var KEY='rrTheme', root=document.documentElement;
   function cur(){ try{return localStorage.getItem(KEY);}catch(e){return null;} }
   function apply(t){ if(t==='dark'||t==='light'){ root.setAttribute('data-theme',t);} else { root.removeAttribute('data-theme'); } }
-  apply(cur()); /* sofort, vor dem Rendern */
+  apply(cur()||'dark'); /* sofort, vor dem Rendern */
   function sysDark(){ return window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches; }
-  function effective(){ var t=cur(); return t ? t : (sysDark()?'dark':'light'); }
+  function effective(){ var t=cur(); return t ? t : 'dark'; }
   function wire(){
     var btn=document.getElementById('theme-toggle'); if(!btn) return;
     function sync(){ var e=effective(); var toDark=btn.getAttribute('data-to-dark')||'Dunkle Ansicht', toLight=btn.getAttribute('data-to-light')||'Helle Ansicht';

@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-o1e+QmnZg2Lobj83buxmHproWnyhn6PQBnBWHdjquIw='; img-src 'self' data:; font-src 'self'; manifest-src 'self'; media-src 'self'; connect-src 'self'; form-action 'self' mailto:; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-6tfvP2JAJA1edXgy/g6r04XS6DsNx0wPKDB860LMfZs='; img-src 'self' data:; font-src 'self'; manifest-src 'self'; media-src 'self'; connect-src 'self'; form-action 'self' mailto:; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<meta property="og:title" content="RackRail Solution · Schienen schleifen im Hochregallager">
+<meta property="og:title" content="RackRail Solutions · Schienen schleifen im Hochregallager">
 <meta property="og:description" content="Fahrschienen von Regalbediengeräten schleifen und vermessen. Reprofilieren im laufenden Betrieb, bis 120 m pro Tag.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
@@ -28,11 +28,11 @@
 <link rel="alternate" hreflang="es" href="https://www.rackrail-solution.de/es/">
 <link rel="alternate" hreflang="fr" href="https://www.rackrail-solution.de/fr/">
 <link rel="alternate" hreflang="x-default" href="https://www.rackrail-solution.de/">
-<title>RackRail Solution · Schienen schleifen im Hochregallager</title>
-<meta name="description" content="Schienen schleifen im Hochregallager: RackRail Solution reprofiliert die Fahrschienen von Regalbediengeräten, im laufenden Betrieb, bis 120 m pro Tag, bundesweit und international.">
+<title>RackRail Solutions · Schienen schleifen im Hochregallager</title>
+<meta name="description" content="Schienen schleifen im Hochregallager: RackRail Solutions reprofiliert die Fahrschienen von Regalbediengeräten, im laufenden Betrieb, bis 120 m pro Tag, bundesweit und international.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <style>
-/* RackRail Solution, Fassung v20. Richtung "One motif": das Vignol-Schienenprofil ist die einzige Form der Seite.
+/* RackRail Solutions, Fassung v20. Richtung "One motif": das Vignol-Schienenprofil ist die einzige Form der Seite.
    Flache Farbflächen, eine Akzentfarbe (Marken-Navy), Tonstufen statt Linien, keine Verläufe, keine Schatten in Ruhe. */
 @font-face{font-family:'Inter v';font-style:normal;font-weight:400 650;font-display:swap;src:url(fonts/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Inter v';font-style:normal;font-weight:400 650;font-display:swap;src:url(fonts/inter-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
@@ -759,6 +759,43 @@ input[type="file"]:hover::file-selector-button{background:var(--accent)}
 .map-side .note{font-size:.8rem;color:#7f93ad;margin-top:16px}
 @media (max-width:900px){.map-wrap{grid-template-columns:1fr}.pin.home span{display:none}}
 @media (prefers-reduced-motion:reduce){.pin::after{animation:none}}
+.hrl-points .p+.p{margin-top:0}
+.map-stage .wmap{width:100%;height:auto;display:block;overflow:hidden}
+.map-stage.is-live{border-radius:16px;overflow:hidden}
+.wmap .w path{fill:rgba(95,212,255,.10);stroke:rgba(95,212,255,.28);stroke-width:.6;vector-effect:non-scaling-stroke;transition:opacity .4s}
+.wmap .act path{fill:rgba(246,162,74,.32);stroke:#f6a24a;stroke-width:.9;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill .25s,opacity .4s}
+.wmap .act path:hover,.wmap .act path:focus-visible{fill:rgba(246,162,74,.62);outline:none}
+.wmap .act path.sel{fill:rgba(246,162,74,.78);stroke:#fff}
+.wmap .arc{fill:none;stroke:url(#wg);stroke-width:1.2;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-dasharray:5 7;animation:wmDash 1.6s linear infinite;opacity:.85;transition:opacity .4s}
+@keyframes wmDash{to{stroke-dashoffset:-24}}
+.wmap .dot{fill:#fff;stroke:#f6a24a;stroke-width:1.6;vector-effect:non-scaling-stroke;cursor:pointer}
+.wmap .lev{fill:#f6a24a;stroke:#fff;stroke-width:1.6;vector-effect:non-scaling-stroke}
+.map-stage.zoomed .w path{opacity:.75}.map-stage.zoomed .act path:not(.sel){opacity:.5}.map-stage.zoomed .arcs,.map-stage.zoomed .dots,.map-stage.zoomed .lev-glow{opacity:0}
+.map-panel{position:absolute;left:12px;bottom:12px;max-width:min(360px,calc(100% - 24px));background:rgba(6,16,31,.88);border:1px solid rgba(246,162,74,.55);border-radius:12px;padding:14px 16px;color:#eef2f8;backdrop-filter:blur(6px)}
+[dir="rtl"] .map-panel{left:auto;right:12px}
+@media (max-width:600px){.map-panel{position:static;margin-top:10px;max-width:none}.map-stage.is-live{overflow:visible}.map-stage .wmap{border-radius:12px}}
+.map-panel .mp-name{display:block;font-size:1.1rem;font-weight:700;margin-bottom:4px}
+.map-panel .mp-text{margin:0 0 10px;font-size:.88rem;line-height:1.45;color:#b9c4d6}
+.map-back{font:inherit;font-size:.85rem;font-weight:600;color:#06101f;background:#f6a24a;border:0;border-radius:999px;padding:7px 14px;cursor:pointer}
+.map-list li{padding:0!important;border:0!important;background:none!important}.map-list li::before{display:none!important}
+.map-list button{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(95,212,255,.3);background:rgba(10,22,44,.6);color:#dbe7f5;font:inherit;font-size:.86rem;font-weight:500;padding:8px 12px;border-radius:999px;cursor:pointer;transition:border-color .2s,background .2s}
+.map-list button::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--warm);box-shadow:0 0 8px var(--warm)}
+.map-list button:hover,.map-list button[aria-pressed="true"]{border-color:var(--warm);background:rgba(246,162,74,.18);color:#fff}
+.map-list li.home button{border-color:var(--warm);color:#fff;font-weight:600}
+@media (prefers-reduced-motion:reduce){.wmap .arc{animation:none}}
+.rs-block{margin-top:clamp(28px,4vw,48px)}
+.rs-block h3{font-size:1.35rem;margin-bottom:10px}
+.rs-block p{color:var(--ink-2);line-height:1.6;max-width:78ch}
+.rs-fig{margin:20px 0 0;overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px;background:#fff}
+.rs-fig img{display:block;width:100%;height:auto;min-width:720px}
+.rs-src{font-size:.85rem;margin-top:12px}
+.rs-steps{list-style:none;padding:0;margin:clamp(28px,4vw,44px) 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.rs-steps li{display:flex;align-items:center;gap:12px;padding:16px;border-radius:12px;background:var(--ground-2);font-weight:600}
+.rs-steps span{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--warm);color:#fff;font-weight:700}
+.rs-dls{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.rs-more{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-weight:600;color:var(--accent-2);text-decoration:none;border-bottom:1.5px solid currentColor;padding-bottom:2px}
+@media (max-width:860px){.rs-steps{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.rs-steps{grid-template-columns:1fr}}
 /* Befundung */
 .check-sec{padding-block:clamp(40px,6vw,80px)}
 .check{display:grid;grid-template-columns:minmax(0,1.4fr) auto;gap:26px;align-items:center;padding:clamp(26px,4vw,44px);border-radius:var(--m) var(--m) 2px 2px;background:linear-gradient(120deg,color-mix(in srgb,var(--warm) 14%,var(--ground-2)),var(--ground-2) 60%);border:1px solid color-mix(in srgb,var(--warm) 30%,var(--ground-3));position:relative;overflow:hidden}
@@ -870,7 +907,8 @@ input[type="file"]:hover::file-selector-button{background:var(--accent)}
 :root[data-theme="dark"] .theme-toggle .t-moon{display:none}:root[data-theme="dark"] .theme-toggle .t-sun{display:inline}
 :root[data-theme="light"] .theme-toggle .t-moon{display:inline}:root[data-theme="light"] .theme-toggle .t-sun{display:none}
 </style>
-<script src="js/theme.js?v=1"></script>
+<script src="js/theme.js?v=2"></script>
+<script src="js/worldmap.js?v=2" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Zum Inhalt springen</a>
@@ -879,9 +917,9 @@ input[type="file"]:hover::file-selector-button{background:var(--accent)}
   <span class="progress" id="progress" aria-hidden="true"></span>
   <div class="wrap">
     <details class="lang-dd" id="lang-dd"><summary aria-label="Sprache wählen: Deutsch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg><span class="lang-cur" lang="de">Deutsch</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ul aria-label="Sprache wählen"><li><a href="index.html" lang="de" hreflang="de" aria-current="page">Deutsch</a></li><li><a href="en/index.html" lang="en" hreflang="en">English</a></li><li><a href="ru/index.html" lang="ru" hreflang="ru">Русский</a></li><li><a href="ar/index.html" lang="ar" hreflang="ar">العربية</a></li><li><a href="it/index.html" lang="it" hreflang="it">Italiano</a></li><li><a href="es/index.html" lang="es" hreflang="es">Español</a></li><li><a href="fr/index.html" lang="fr" hreflang="fr">Français</a></li></ul></details>
-    <a class="brand" href="#start" id="brand-link" aria-label="RackRail Solution, zur Startseite">
+    <a class="brand" href="#start" id="brand-link" aria-label="RackRail Solutions, zur Startseite">
       <img class="logo-mark lm-dark" src="mark-light.png" alt="" width="40" height="40" decoding="async"><img class="logo-mark lm-light" src="mark.png" alt="" width="40" height="40" decoding="async">
-      <span>RackRail Solution</span>
+      <span>RackRail Solutions</span>
     </a>
     <nav class="main" id="main-nav" aria-label="Hauptnavigation">
       <ul>
@@ -915,7 +953,7 @@ input[type="file"]:hover::file-selector-button{background:var(--accent)}
   <div class="wrap">
     <div class="hero-copy">
       <h1 id="hero-h" data-rotate="Verfügbarkeit beginnt an der Schiene.|Fahrschienen wieder auf Profil.|Laufruhe für Ihr Hochregallager.|Reprofilieren statt tauschen.">Verfügbarkeit beginnt an der Schiene.</h1>
-      <p class="lede">RackRail Solution schleift und vermisst die Fahrschienen von Regalbediengeräten im Hochregallager. Schleifen heißt Sanieren: Die Lauffläche wird reprofiliert, im laufenden Betrieb, in dem Zeitfenster, das Ihr Lager hergibt.</p>
+      <p class="lede">RackRail Solutions schleift und vermisst die Fahrschienen von Regalbediengeräten im Hochregallager. Schleifen heißt Sanieren: Die Lauffläche wird reprofiliert, im laufenden Betrieb, in dem Zeitfenster, das Ihr Lager hergibt.</p>
       <div class="cta">
         <a class="btn acc mag" href="#kontakt">Anfrage stellen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="link" href="#leistungen">Leistungen ansehen</a>
@@ -939,11 +977,11 @@ input[type="file"]:hover::file-selector-button{background:var(--accent)}
     <div class="svc-core reveal tilt">
       <div><span class="badge">Kernleistung</span><div class="num">01</div><h3>Schienen schleifen</h3><p>Schleifen ist Sanieren. Reprofilieren ist der Regelfall: Riffel, Überwalzungen und gesetzte Stöße werden abgetragen, bevor sie zu Lärm, Vibrationen und Stillstand führen. Teilautomatische Schleifmaschine aus eigener Konstruktion, Abtrag 0,4 bis 0,8 mm je Schleifvorgang, bis 120 m pro Tag.</p>
       </div>
-      <figure class="shot"><img src="img/svc-schleifen.webp" srcset="img/svc-schleifen-s.webp 560w, img/svc-schleifen.webp 1000w" sizes="(max-width:860px) 92vw, 40vw" width="1000" height="563" alt="Schleifen einer Stahlschiene mit Funkenflug" loading="lazy" decoding="async"></figure>
+      <figure class="shot"><img src="img/svc-schiene-geschliffen.webp" srcset="img/svc-schiene-geschliffen-s.webp 330w, img/svc-schiene-geschliffen.webp 480w" sizes="(max-width:860px) 92vw, 40vw" width="480" height="640" alt="Fertig geschliffene Fahrschiene mit blanker Lauffläche" loading="lazy" decoding="async"></figure>
     </div>
     <div class="svc-grid"><div class="svc-card reveal tilt"><div class="num">02</div><h3>Vermessen</h3><p>Höhenlage und Richtung der Schiene über die gesamte Gasse. Messbar auf 0,1 mm, auch eine Abweichung von 1 mm auf 80 m wird sichtbar.</p></div><div class="svc-card reveal tilt"><div class="num">03</div><h3>Bauüberwachung</h3><p>Bestandsanalyse, Begleitung vor Ort und Abnahme bei Neubau und Umbau, inklusive Baustellenkoordination.</p></div><div class="svc-card reveal tilt"><div class="num">04</div><h3>Schulung</h3><p>Praxisnahe Schulungen zum Schleifen und Instandhalten von Schienensystemen, Beratung für Hochregallager, Produktion und Krananlagen.</p></div></div>
     <a class="dl" href="downloads/RackRail-Solution-Leistungsuebersicht.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg><span>Leistungsübersicht als PDF<small>1 Seite, 106 KB</small></span></a>
-    <div style="margin-top:14px"><a class="dl" href="downloads/RackRail-Solution-Spureinstellung.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg><span>Spureinstellung &amp; Fehlerbilder als PDF<small>Fehlerbilder Laufräder und Führungsrollen</small></span></a></div>
+    <a class="rs-more" href="#richten-schleifen">Richten und Schleifen im Detail, mit Kundenblatt und Spureinstellung als PDF <span aria-hidden="true">→</span></a>
   </div>
 </section>
 
@@ -960,12 +998,11 @@ input[type="file"]:hover::file-selector-button{background:var(--accent)}
 </section>
 <section class="industries" id="branchen" aria-labelledby="b-h">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="eyebrow">Einsatzbereich</span><h2 id="b-h">Zu Hause im Hochregallager.</h2><p class="lead" style="margin-top:18px">Unsere Spezialität sind die Fahrschienen von Regalbediengeräten im Hochregallager. Lange Gassen, hohe Lasten, kein Platz für Stillstand.</p></div>
+    <div class="sec-head reveal"><span class="eyebrow">Einsatzbereich</span><h2 id="b-h">Fahrschienen von Regalbediengeräten.</h2><p class="lead" style="margin-top:18px">Unsere Spezialität ist das Hochregallager: lange Gassen, hohe Lasten, kein Platz für Stillstand.</p></div>
     <div class="hrl reveal">
       <div class="ph"><img src="img/branche-hochregal.webp" srcset="img/branche-hochregal-s.webp 587w, img/branche-hochregal.webp 1067w" sizes="(max-width:860px) 92vw, 48vw" width="1067" height="800" alt="Fahrschiene eines Regalbediengeräts in der Gasse eines Hochregallagers" loading="lazy" decoding="async" data-parallax></div>
-      <div class="hrl-points"><div class="p"><b>Regalbediengeräte</b><span>Fahrschienen von Regalbediengeräten, oberer und unterer Strang.</span></div><div class="p"><b>Alle Profile</b><span>Schienenprofile A65 bis A150, unabhängig vom Hersteller.</span></div></div>
+      <div class="hrl-points"><div class="p"><b>Regalbediengeräte</b><span>Fahrschienen von Regalbediengeräten, oberer und unterer Strang.</span></div><div class="p"><b>Alle Profile</b><span>Schienenprofile A65 bis A150, unabhängig vom Hersteller.</span></div><div class="p"><b>Weitere Anlagen</b><span>Darüber hinaus schleifen wir auch Fahrschienen in Produktion, Krananlagen und Anlagenbau.</span></div>
     </div>
-    <p class="hrl-more reveal">Darüber hinaus bearbeiten wir auch Fahrschienen in Produktion, Krananlagen und im Anlagenbau.</p>
   </div>
 </section>
 
@@ -975,9 +1012,8 @@ input[type="file"]:hover::file-selector-button{background:var(--accent)}
     <div class="schaden-grid reveal">
       <figure><img src="img/schaden-stoss.webp" srcset="img/schaden-stoss-s.webp 330w, img/schaden-stoss.webp 600w" sizes="(max-width:760px) 92vw, 31vw" width="600" height="800" alt="Versetzter Schienenstoß mit Ausbrüchen an der Lauffläche" loading="lazy" decoding="async"><figcaption>Versetzter Schienenstoß<span class="cap-sub">Schläge und Vibrationen bei jeder Überfahrt.</span></figcaption></figure>
       <figure><img src="img/schaden-lauffl.webp" srcset="img/schaden-lauffl-s.webp 330w, img/schaden-lauffl.webp 600w" sizes="(max-width:760px) 92vw, 31vw" width="600" height="800" alt="Ausgebrochene und verschlissene Lauffläche einer Fahrschiene" loading="lazy" decoding="async"><figcaption>Verschlissene Lauffläche<span class="cap-sub">Die Kontaktfläche verliert ihre Form, der Lauf wird unruhig.</span></figcaption></figure>
-      <figure><img src="img/schaden-laufrad.webp" srcset="img/schaden-laufrad-s.webp 440w, img/schaden-laufrad.webp 800w" sizes="(max-width:760px) 92vw, 31vw" width="800" height="600" alt="Ausgeschlagenes Laufrad eines Regalbediengeräts mit Flachstellen" loading="lazy" decoding="async"><figcaption>Ausgeschlagenes Laufrad<span class="cap-sub">Eine schlechte Schiene zerstört die Laufräder des Regalbediengeräts.</span></figcaption></figure>
+      <figure><img src="img/schaden-laufrad.webp" srcset="img/schaden-laufrad-s.webp 330w, img/schaden-laufrad.webp 600w" sizes="(max-width:760px) 92vw, 31vw" width="600" height="800" alt="Ausgeschlagenes Laufrad eines Regalbediengeräts mit Flachstellen" loading="lazy" decoding="async"><figcaption>Ausgeschlagenes Laufrad<span class="cap-sub">Eine schlechte Schiene zerstört die Laufräder des Regalbediengeräts.</span></figcaption></figure>
     </div>
-    <div style="margin-top:28px"><a class="dl" href="downloads/RackRail-Solution-Richten-Schleifen.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg><span>Richten &amp; Schleifen: Kundenblatt als PDF<small>Gerade Schiene, ruhiger Lauf</small></span></a></div>
   </div>
 </section>
 
@@ -1006,8 +1042,8 @@ input[type="file"]:hover::file-selector-button{background:var(--accent)}
   <div class="wrap">
     <div class="sec-head reveal"><span class="eyebrow">International</span><h2 id="map-h">Von Leverkusen aus in die Welt.</h2><p class="lead">Hochregallager stehen überall. Wir fahren dorthin, wo die Schiene liegt.</p></div>
     <div class="map-wrap">
-      <div class="map-stage reveal"><img src="img/weltkarte.svg" alt="" width="1010" height="440" loading="lazy" decoding="async"><span class="pin home" style="--x:49.9%;--y:53.64%;--d:0.0s"><span>Leverkusen</span></span><span class="pin" style="--x:50.99%;--y:57.27%;--d:0.2s"></span><span class="pin" style="--x:49.31%;--y:57.73%;--d:0.4s"></span><span class="pin" style="--x:47.72%;--y:57.73%;--d:0.6s"></span><span class="pin" style="--x:48.32%;--y:54.09%;--d:0.8s"></span><span class="pin" style="--x:76.14%;--y:65.91%;--d:1.0s"></span><span class="pin" style="--x:66.34%;--y:71.82%;--d:1.2s"></span><span class="pin" style="--x:51.58%;--y:38.41%;--d:1.4s"></span><span class="pin" style="--x:49.6%;--y:48.41%;--d:1.6s"></span><span class="pin" style="--x:18.51%;--y:75.45%;--d:1.8s"></span><span class="pin" style="--x:61.19%;--y:75%;--d:2.0s"></span></div>
-      <div class="map-side reveal"><h3>Einsätze unter anderem in</h3><ul class="map-list"><li class=home>Deutschland</li><li>Österreich</li><li>Schweiz</li><li>Frankreich</li><li>Belgien</li><li>Dänemark</li><li>Schweden</li><li>China</li><li>Pakistan</li><li>Mexiko</li><li>Katar</li></ul><p style="margin-top:18px">Ein Team, eine Maschine, ein Transporter. So sind wir in zwei Tagen in Skandinavien und in einer Woche in Übersee, mit Zoll- und Sicherheitsunterweisung vor Ort.</p><p class="note">Karte schematisch. Weitere Länder auf Anfrage.</p></div>
+      <div class="map-stage reveal" data-map="img/weltkarte-interaktiv.svg"><img class="map-fallback" src="img/weltkarte.svg" alt="" width="1010" height="440" loading="lazy" decoding="async"><span class="pin home" style="--x:49.9%;--y:53.64%;--d:0.0s"><span>Leverkusen</span></span><span class="pin" style="--x:50.99%;--y:57.27%;--d:0.2s"></span><span class="pin" style="--x:49.31%;--y:57.73%;--d:0.4s"></span><span class="pin" style="--x:47.72%;--y:57.73%;--d:0.6s"></span><span class="pin" style="--x:48.32%;--y:54.09%;--d:0.8s"></span><span class="pin" style="--x:76.14%;--y:65.91%;--d:1.0s"></span><span class="pin" style="--x:66.34%;--y:71.82%;--d:1.2s"></span><span class="pin" style="--x:51.58%;--y:38.41%;--d:1.4s"></span><span class="pin" style="--x:49.6%;--y:48.41%;--d:1.6s"></span><span class="pin" style="--x:18.51%;--y:75.45%;--d:1.8s"></span><span class="pin" style="--x:61.19%;--y:75%;--d:2.0s"></span><div class="map-panel" hidden data-dist="Luftlinie ab Leverkusen: ca. {km} km. Einsätze an Fahrschienen von Regalbediengeräten." data-home="Firmensitz in Leverkusen. Von hier aus fahren wir zu jedem Einsatz."><b class="mp-name"></b><p class="mp-text"></p><button type="button" class="map-back">← Zur Weltkarte</button></div></div>
+      <div class="map-side reveal"><h3>Einsätze unter anderem in</h3><ul class="map-list"><li class=home><button type="button" data-c="de" aria-pressed="false">Deutschland</button></li><li><button type="button" data-c="at" aria-pressed="false">Österreich</button></li><li><button type="button" data-c="ch" aria-pressed="false">Schweiz</button></li><li><button type="button" data-c="fr" aria-pressed="false">Frankreich</button></li><li><button type="button" data-c="be" aria-pressed="false">Belgien</button></li><li><button type="button" data-c="dk" aria-pressed="false">Dänemark</button></li><li><button type="button" data-c="se" aria-pressed="false">Schweden</button></li><li><button type="button" data-c="cn" aria-pressed="false">China</button></li><li><button type="button" data-c="pk" aria-pressed="false">Pakistan</button></li><li><button type="button" data-c="mx" aria-pressed="false">Mexiko</button></li><li><button type="button" data-c="qa" aria-pressed="false">Katar</button></li></ul><p style="margin-top:18px">Ein Team, eine Maschine, ein Transporter. So sind wir in zwei Tagen in Skandinavien und in einer Woche in Übersee, mit Zoll- und Sicherheitsunterweisung vor Ort.</p><p class="note">Karte schematisch. Weitere Länder auf Anfrage. Land antippen zum Vergrößern.</p></div>
     </div>
   </div>
 </section>
@@ -1026,14 +1062,14 @@ input[type="file"]:hover::file-selector-button{background:var(--accent)}
     <div class="faq reveal"><details name="faq"><summary>Wie schnell können Sie vor Ort sein?<span class="pm" aria-hidden="true"></span></summary><div class="body">In der Regel innerhalb von 14 Tagen. Wir arbeiten auch an Wochenenden und in Betriebspausen, damit Ihre Anlage so kurz wie möglich steht.</div></details><details name="faq"><summary>Woran erkenne ich, dass die Schiene geschliffen werden muss?<span class="pm" aria-hidden="true"></span></summary><div class="body">Spätestens beim Laufradwechsel und wenn die Kontaktfläche über die gesamte Kopfbreite geht. Weitere Zeichen sind lauter werdende Fahrgeräusche, Vibrationen durch Stöße und sichtbare Riffel auf der Lauffläche.</div></details><details name="faq"><summary>Schweißen Sie auch Schienenstöße?<span class="pm" aria-hidden="true"></span></summary><div class="body">Ja, sofern es für ein sauberes Schleifergebnis nötig ist. Gesetzte Stöße und Schienenbrüche schweißen wir im Zuge des Einsatzes und schleifen sie anschließend bündig auf Profil. Unser Kerngeschäft bleibt das Schleifen.</div></details></div>
   </div>
 </section>
-<section class="band-img" aria-label="Schleifen"><img src="img/akzent-schleifen.webp" srcset="img/akzent-schleifen-s.webp 810w, img/akzent-schleifen.webp 1200w" sizes="100vw" width="1200" height="800" alt="Schleifmaschine von RackRail Solution im Einsatz auf der Fahrschiene, mit Funkenflug im Hochregallager" loading="lazy" decoding="async" data-parallax><div class="wrap"><h2>Schleifen ist Präzisionsarbeit.</h2></div></section>
+<section class="band-img" aria-label="Schleifen"><img src="img/akzent-schleifen.webp" srcset="img/akzent-schleifen-s.webp 810w, img/akzent-schleifen.webp 1200w" sizes="100vw" width="1200" height="800" alt="Schleifmaschine von RackRail Solutions im Einsatz auf der Fahrschiene, mit Funkenflug im Hochregallager" loading="lazy" decoding="async" data-parallax><div class="wrap"><h2>Schleifen ist Präzisionsarbeit.</h2></div></section>
 <section class="contact-sec" id="kontakt" aria-labelledby="k-h">
   <div class="wrap">
     <div class="intro reveal"><span class="eyebrow">Kontakt</span><h2 id="k-h">Reden wir über Ihre Schiene.</h2><p class="lead" style="margin-top:18px">Schildern Sie kurz Anlage und Problem. Wir melden uns in der Regel am selben Werktag.</p></div>
     <div class="coupon reveal">
       <div class="left">
         <address class="addr">
-          <div class="row"><div><span class="k">Firma</span><span class="v">RackRail Solution</span></div></div>
+          <div class="row"><div><span class="k">Firma</span><span class="v">RackRail Solutions</span></div></div>
           <div class="row"><div><span class="k">Anschrift</span><span class="v">Heinrichstraße 9-23, 51373 Leverkusen</span></div></div>
           <div class="row"><div><span class="k">E-Mail</span><span class="v" id="c-mail">info@rackrail-solution.de</span></div><button class="copy" type="button" data-copy="c-mail">Kopieren</button></div>
         </address>
@@ -1080,12 +1116,36 @@ input[type="file"]:hover::file-selector-button{background:var(--accent)}
 
 </div><!-- /view-home -->
 
+<section id="view-richten-schleifen" class="legal-view" hidden data-title="Richten und Schleifen">
+  <div class="wrap">
+    <p class="crumb"><a href="#start">Startseite</a> / <a href="#leistungen">Leistungen</a> / Richten und Schleifen</p>
+    <div class="sec-head"><span class="eyebrow">Leistungen</span><h2>Gerade Schiene, ruhiger Lauf.</h2><p class="lead" style="margin-top:18px">Richten bringt die Schiene in die Spur, die Seitenführungsrollen werden entlastet. Schleifen bringt die Kraft in die Mitte, das Laufrad läuft frei. Beides zusammen ergibt einen ruhigen Lauf.</p></div>
+    <div class="rs-block">
+      <h3>Richten auf ±0,5 mm</h3>
+      <p>Eine Schiene mit Bögen und wechselnden Richtungen zwingt die Seitenführungsrollen, ständig zu korrigieren, mal links, mal rechts. Die Folge sind Erschütterungen im Regalbediengerät, hohe Seitenkräfte auf die Rollen und Schubkräfte an den Laufrädern. Wir richten die Schiene auf eine seitliche Abweichung von max. ±0,5 mm zur Soll-Linie, über 80 m Gassenlänge max. 1 mm.</p>
+      <figure class="rs-fig"><img src="img/richten-vergleich.webp" srcset="img/richten-vergleich-s.webp 800w, img/richten-vergleich.webp 1600w" sizes="(max-width:760px) 760px, 92vw" width="1600" height="362" alt="Schema: Schiene vor dem Richten mit Bögen, nach dem Richten gerade auf plus minus 0,5 mm" loading="lazy" decoding="async"></figure>
+      <figure class="rs-fig"><img src="img/richten-messschrieb.webp" srcset="img/richten-messschrieb-s.webp 800w, img/richten-messschrieb.webp 1600w" sizes="(max-width:760px) 760px, 92vw" width="1600" height="236" alt="Echter Messschrieb einer Schiene vor dem Richten: Spanne ca. 5,4 mm, größter Sprung ca. 3,3 mm auf 0,7 m" loading="lazy" decoding="async"></figure>
+    </div>
+    <div class="rs-block">
+      <h3>Schleifen: Kraft in die Mitte</h3>
+      <p>Auf einem abgefahrenen Schienenkopf sitzt die Radkraft außermittig. Es entstehen Kantendruck, Gratbildung und einseitiger Verschleiß an Rad und Schiene. Nach dem Schleifen wird die Radkraft mittig eingeleitet: volle Aufstandsfläche, gleichmäßige Lastverteilung, längere Standzeit von Rad und Schiene.</p>
+      <figure class="rs-fig"><img src="img/schleifen-vergleich.webp" srcset="img/schleifen-vergleich-s.webp 800w, img/schleifen-vergleich.webp 1600w" sizes="(max-width:760px) 760px, 92vw" width="1600" height="512" alt="Querschnitt schematisch: abgefahrener Schienenkopf mit außermittiger Radkraft, geschliffener Schienenkopf mit mittiger Radkraft" loading="lazy" decoding="async"></figure>
+      <p class="rs-src">Fachlicher Hintergrund: K. Feldhaus, „Welche Schienenarten und -befestigungen sind geeignet?“, Hebezeuge und Fördermittel 46 (2006) 7-8, S. 366 bis 368.</p>
+    </div>
+    <ol class="rs-steps"><li><span>1</span>Schiene vermessen</li><li><span>2</span>Schiene richten auf ±0,5 mm</li><li><span>3</span>Räder prüfen: Härte und Position</li><li><span>4</span>Kontrollfahrt und Protokoll</li></ol>
+    <div class="rs-dls">
+      <a class="dl" href="downloads/RackRail-Solution-Richten-Schleifen.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg><span>Kundenblatt Richten und Schleifen<small>PDF, 2 Seiten</small></span></a>
+      <a class="dl" href="downloads/RackRail-Solution-Spureinstellung.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg><span>Spureinstellung und Fehlerbilder<small>PDF, Laufräder und Führungsrollen</small></span></a>
+    </div>
+  </div>
+</section>
+
 <section id="view-impressum" class="legal-view" hidden>
   <div class="wrap legal">
     <p class="crumb"><a href="#start">Startseite</a> / Impressum</p>
     <h2>Impressum</h2>
     <h3>Angaben gemäß § 5 DDG</h3>
-    <p>RRS Rack Rail Solutions GmbH<br>Marke: RackRail Solution<br>Heinrichstraße 9-23<br>51373 Leverkusen<br>Deutschland</p>
+    <p>RRS Rack Rail Solutions GmbH<br>Marke: RackRail Solutions<br>Heinrichstraße 9-23<br>51373 Leverkusen<br>Deutschland</p>
     <h3>Vertreten durch</h3>
     <p>den Geschäftsführer Robert Wangen</p>
     <h3>Kontakt</h3>
@@ -1113,7 +1173,7 @@ input[type="file"]:hover::file-selector-button{background:var(--accent)}
     <p>Stand: 27. November 2026</p>
 
     <h3>1. Verantwortlicher</h3>
-    <p>RRS Rack Rail Solutions GmbH (RackRail Solution)<br>vertreten durch den Geschäftsführer Robert Wangen<br>Heinrichstraße 9-23, 51373 Leverkusen<br>E-Mail: info@rackrail-solution.de</p>
+    <p>RRS Rack Rail Solutions GmbH (RackRail Solutions)<br>vertreten durch den Geschäftsführer Robert Wangen<br>Heinrichstraße 9-23, 51373 Leverkusen<br>E-Mail: info@rackrail-solution.de</p>
     <p>Ein Datenschutzbeauftragter ist nicht bestellt, da die gesetzlichen Voraussetzungen hierfür nicht vorliegen.</p>
 
     <h3>2. Überblick: Was diese Website nicht tut</h3>
@@ -1170,8 +1230,8 @@ input[type="file"]:hover::file-selector-button{background:var(--accent)}
     </div>
     <div class="foot-top">
       <div class="foot-brand">
-        <a class="brand" href="#start" aria-label="RackRail Solution">
-          <img class="logo-full lf-light" src="logo-full.png" alt="RackRail Solution" width="900" height="389" loading="lazy" decoding="async"><img class="logo-full lf-dark" src="logo-full-light.png" alt="RackRail Solution" width="900" height="389" loading="lazy" decoding="async">
+        <a class="brand" href="#start" aria-label="RackRail Solutions">
+          <img class="logo-full lf-light" src="logo-full.png" alt="RackRail Solutions" width="900" height="389" loading="lazy" decoding="async"><img class="logo-full lf-dark" src="logo-full-light.png" alt="RackRail Solutions" width="900" height="389" loading="lazy" decoding="async">
         </a>
         <p>Heinrichstraße 9-23, 51373 Leverkusen</p>
       </div>
@@ -1201,7 +1261,7 @@ input[type="file"]:hover::file-selector-button{background:var(--accent)}
       </div>
     </div>
     <div class="foot-bottom">
-      <div>© <span id="year">2026</span> RackRail Solution · Leverkusen</div>
+      <div>© <span id="year">2026</span> RackRail Solutions · Leverkusen</div>
       <ul>
         <li><a href="#impressum">Impressum</a></li>
         <li><a href="#datenschutz">Datenschutz</a></li>
@@ -1221,7 +1281,7 @@ input[type="file"]:hover::file-selector-button{background:var(--accent)}
 
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"LocalBusiness","name":"RackRail Solution","legalName":"RRS Rack Rail Solutions GmbH","description":"Schleifen und Vermessen von Fahrschienen für Regalbediengeräte im Hochregallager. Reprofilieren im laufenden Betrieb.","sameAs":["https://www.instagram.com/rackrailsolution","https://www.facebook.com/rackrailsolution","https://www.linkedin.com/company/rackrailsolution","https://www.tiktok.com/@rackrailsolution"],"email":"info@rackrail-solution.de","foundingDate":"2026","address":{"@type":"PostalAddress","streetAddress":"Heinrichstraße 9-23","postalCode":"51373","addressLocality":"Leverkusen","addressCountry":"DE"},"areaServed":["DE","AT","CH","BE","NL","FR","DK","SE"],"knowsAbout":["Schienenschleifen","Regalbediengeräte","Hochregallager","Kranbahnen"]}
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"RackRail Solutions","legalName":"RRS Rack Rail Solutions GmbH","description":"Schleifen und Vermessen von Fahrschienen für Regalbediengeräte im Hochregallager. Reprofilieren im laufenden Betrieb.","sameAs":["https://www.instagram.com/rackrailsolution","https://www.facebook.com/rackrailsolution","https://www.linkedin.com/company/rackrailsolution","https://www.tiktok.com/@rackrailsolution"],"email":"info@rackrail-solution.de","foundingDate":"2026","address":{"@type":"PostalAddress","streetAddress":"Heinrichstraße 9-23","postalCode":"51373","addressLocality":"Leverkusen","addressCountry":"DE"},"areaServed":["DE","AT","CH","BE","NL","FR","DK","SE"],"knowsAbout":["Schienenschleifen","Regalbediengeräte","Hochregallager","Kranbahnen"]}
 </script>
 <script src="vendor/lenis.min.js" defer></script>
 <script src="vendor/motion.min.js" defer></script>
@@ -1241,7 +1301,7 @@ input[type="file"]:hover::file-selector-button{background:var(--accent)}
   fr:{imp:"Mentions légales",ds:"Confidentialité",menuOpen:"Ouvrir le menu",menuClose:"Fermer le menu",copied:"Copié",marked:"Sélectionné",copy:"Copier",blocked:"La demande n'a pas pu être envoyée.",fill:"Veuillez renseigner le nom, l'e-mail et une courte description.",mail:"Veuillez saisir une adresse e-mail valide.",consent:"Veuillez confirmer la politique de confidentialité.",sending:"Envoi en cours …",send:"Envoyer la demande",ok:"Merci, votre demande est bien arrivée. Nous vous répondrons au plus vite.",fail:"Échec de l'envoi.",attach:" Veuillez joindre les fichiers sélectionnés ({n}) à l'e-mail.",mailto:"Votre messagerie s'ouvre avec la demande prête, il ne reste qu'à cliquer sur Envoyer.{a} Si rien ne s'ouvre : envoyez le texte à info@rackrail-solution.de.",subject:"Demande rails : ",w:"Largeur du champignon 65 mm",h:"Hauteur 153 mm",dot:","}};
   var T=TT[LANG]||TT.de;window.RR_T=T;
   var home=document.getElementById("view-home");
-  var views={impressum:document.getElementById("view-impressum"),datenschutz:document.getElementById("view-datenschutz")};
+  var views={};document.querySelectorAll("section.legal-view[id^=view-]").forEach(function(v){views[v.id.slice(5)]=v;});
   var navLinks=document.querySelectorAll("[data-nav]");
   var hdr=document.querySelector("header.top");
   function setHH(){document.documentElement.style.setProperty("--hh",hdr.offsetHeight+"px");}
@@ -1254,7 +1314,7 @@ input[type="file"]:hover::file-selector-button{background:var(--accent)}
     Object.keys(views).forEach(function(k){views[k].hidden=(k!==h);});
     home.hidden=!!legal;
     var bar=document.getElementById("mbar");if(bar){bar.hidden=!!legal;}
-    if(legal){window.scrollTo(0,0);document.title=(h==="impressum"?T.imp:T.ds)+" · RackRail Solution";}
+    if(legal){window.scrollTo(0,0);document.title=(legal.getAttribute("data-title")||(h==="impressum"?T.imp:T.ds))+" · RackRail Solutions";}
     else{
       document.title=baseTitle;
       if(h&&h!=="start"){var el=document.getElementById(h);if(el){el.scrollIntoView();}}

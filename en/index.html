@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-o1e+QmnZg2Lobj83buxmHproWnyhn6PQBnBWHdjquIw='; img-src 'self' data:; font-src 'self'; manifest-src 'self'; media-src 'self'; connect-src 'self'; form-action 'self' mailto:; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-6tfvP2JAJA1edXgy/g6r04XS6DsNx0wPKDB860LMfZs='; img-src 'self' data:; font-src 'self'; manifest-src 'self'; media-src 'self'; connect-src 'self'; form-action 'self' mailto:; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="manifest" href="../site.webmanifest">
-<meta property="og:title" content="RackRail Solution · Rail grinding for high-bay warehouses">
+<meta property="og:title" content="RackRail Solutions · Rail grinding for high-bay warehouses">
 <meta property="og:description" content="Grinding and surveying stacker crane rails. Reprofiling during live operation, up to 120 m per day.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_GB">
@@ -28,12 +28,12 @@
 <link rel="alternate" hreflang="es" href="https://www.rackrail-solution.de/es/">
 <link rel="alternate" hreflang="fr" href="https://www.rackrail-solution.de/fr/">
 <link rel="alternate" hreflang="x-default" href="https://www.rackrail-solution.de/">
-<title>RackRail Solution · Rail grinding for high-bay warehouses</title>
+<title>RackRail Solutions · Rail grinding for high-bay warehouses</title>
 <meta name="rr-lang" content="en">
-<meta name="description" content="Rail grinding for high-bay warehouses: RackRail Solution reprofiles the running rails of stacker cranes, during live operation, up to 120 m per day, in Germany and worldwide.">
+<meta name="description" content="Rail grinding for high-bay warehouses: RackRail Solutions reprofiles the running rails of stacker cranes, during live operation, up to 120 m per day, in Germany and worldwide.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <style>
-/* RackRail Solution, Fassung v20. Richtung "One motif": das Vignol-Schienenprofil ist die einzige Form der Seite.
+/* RackRail Solutions, Fassung v20. Richtung "One motif": das Vignol-Schienenprofil ist die einzige Form der Seite.
    Flache Farbflächen, eine Akzentfarbe (Marken-Navy), Tonstufen statt Linien, keine Verläufe, keine Schatten in Ruhe. */
 @font-face{font-family:'Inter v';font-style:normal;font-weight:400 650;font-display:swap;src:url(../fonts/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Inter v';font-style:normal;font-weight:400 650;font-display:swap;src:url(../fonts/inter-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
@@ -760,6 +760,43 @@ input[type="file"]:hover::file-selector-button{background:var(--accent)}
 .map-side .note{font-size:.8rem;color:#7f93ad;margin-top:16px}
 @media (max-width:900px){.map-wrap{grid-template-columns:1fr}.pin.home span{display:none}}
 @media (prefers-reduced-motion:reduce){.pin::after{animation:none}}
+.hrl-points .p+.p{margin-top:0}
+.map-stage .wmap{width:100%;height:auto;display:block;overflow:hidden}
+.map-stage.is-live{border-radius:16px;overflow:hidden}
+.wmap .w path{fill:rgba(95,212,255,.10);stroke:rgba(95,212,255,.28);stroke-width:.6;vector-effect:non-scaling-stroke;transition:opacity .4s}
+.wmap .act path{fill:rgba(246,162,74,.32);stroke:#f6a24a;stroke-width:.9;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill .25s,opacity .4s}
+.wmap .act path:hover,.wmap .act path:focus-visible{fill:rgba(246,162,74,.62);outline:none}
+.wmap .act path.sel{fill:rgba(246,162,74,.78);stroke:#fff}
+.wmap .arc{fill:none;stroke:url(#wg);stroke-width:1.2;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-dasharray:5 7;animation:wmDash 1.6s linear infinite;opacity:.85;transition:opacity .4s}
+@keyframes wmDash{to{stroke-dashoffset:-24}}
+.wmap .dot{fill:#fff;stroke:#f6a24a;stroke-width:1.6;vector-effect:non-scaling-stroke;cursor:pointer}
+.wmap .lev{fill:#f6a24a;stroke:#fff;stroke-width:1.6;vector-effect:non-scaling-stroke}
+.map-stage.zoomed .w path{opacity:.75}.map-stage.zoomed .act path:not(.sel){opacity:.5}.map-stage.zoomed .arcs,.map-stage.zoomed .dots,.map-stage.zoomed .lev-glow{opacity:0}
+.map-panel{position:absolute;left:12px;bottom:12px;max-width:min(360px,calc(100% - 24px));background:rgba(6,16,31,.88);border:1px solid rgba(246,162,74,.55);border-radius:12px;padding:14px 16px;color:#eef2f8;backdrop-filter:blur(6px)}
+[dir="rtl"] .map-panel{left:auto;right:12px}
+@media (max-width:600px){.map-panel{position:static;margin-top:10px;max-width:none}.map-stage.is-live{overflow:visible}.map-stage .wmap{border-radius:12px}}
+.map-panel .mp-name{display:block;font-size:1.1rem;font-weight:700;margin-bottom:4px}
+.map-panel .mp-text{margin:0 0 10px;font-size:.88rem;line-height:1.45;color:#b9c4d6}
+.map-back{font:inherit;font-size:.85rem;font-weight:600;color:#06101f;background:#f6a24a;border:0;border-radius:999px;padding:7px 14px;cursor:pointer}
+.map-list li{padding:0!important;border:0!important;background:none!important}.map-list li::before{display:none!important}
+.map-list button{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(95,212,255,.3);background:rgba(10,22,44,.6);color:#dbe7f5;font:inherit;font-size:.86rem;font-weight:500;padding:8px 12px;border-radius:999px;cursor:pointer;transition:border-color .2s,background .2s}
+.map-list button::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--warm);box-shadow:0 0 8px var(--warm)}
+.map-list button:hover,.map-list button[aria-pressed="true"]{border-color:var(--warm);background:rgba(246,162,74,.18);color:#fff}
+.map-list li.home button{border-color:var(--warm);color:#fff;font-weight:600}
+@media (prefers-reduced-motion:reduce){.wmap .arc{animation:none}}
+.rs-block{margin-top:clamp(28px,4vw,48px)}
+.rs-block h3{font-size:1.35rem;margin-bottom:10px}
+.rs-block p{color:var(--ink-2);line-height:1.6;max-width:78ch}
+.rs-fig{margin:20px 0 0;overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px;background:#fff}
+.rs-fig img{display:block;width:100%;height:auto;min-width:720px}
+.rs-src{font-size:.85rem;margin-top:12px}
+.rs-steps{list-style:none;padding:0;margin:clamp(28px,4vw,44px) 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.rs-steps li{display:flex;align-items:center;gap:12px;padding:16px;border-radius:12px;background:var(--ground-2);font-weight:600}
+.rs-steps span{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--warm);color:#fff;font-weight:700}
+.rs-dls{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.rs-more{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-weight:600;color:var(--accent-2);text-decoration:none;border-bottom:1.5px solid currentColor;padding-bottom:2px}
+@media (max-width:860px){.rs-steps{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.rs-steps{grid-template-columns:1fr}}
 /* Befundung */
 .check-sec{padding-block:clamp(40px,6vw,80px)}
 .check{display:grid;grid-template-columns:minmax(0,1.4fr) auto;gap:26px;align-items:center;padding:clamp(26px,4vw,44px);border-radius:var(--m) var(--m) 2px 2px;background:linear-gradient(120deg,color-mix(in srgb,var(--warm) 14%,var(--ground-2)),var(--ground-2) 60%);border:1px solid color-mix(in srgb,var(--warm) 30%,var(--ground-3));position:relative;overflow:hidden}
@@ -871,7 +908,8 @@ input[type="file"]:hover::file-selector-button{background:var(--accent)}
 :root[data-theme="dark"] .theme-toggle .t-moon{display:none}:root[data-theme="dark"] .theme-toggle .t-sun{display:inline}
 :root[data-theme="light"] .theme-toggle .t-moon{display:inline}:root[data-theme="light"] .theme-toggle .t-sun{display:none}
 </style>
-<script src="../js/theme.js?v=1"></script>
+<script src="../js/theme.js?v=2"></script>
+<script src="../js/worldmap.js?v=2" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -880,9 +918,9 @@ input[type="file"]:hover::file-selector-button{background:var(--accent)}
   <span class="progress" id="progress" aria-hidden="true"></span>
   <div class="wrap">
     <details class="lang-dd" id="lang-dd"><summary aria-label="Choose language: English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg><span class="lang-cur" lang="en">English</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ul aria-label="Choose language"><li><a href="../index.html" lang="de" hreflang="de">Deutsch</a></li><li><a href="../en/index.html" lang="en" hreflang="en" aria-current="page">English</a></li><li><a href="../ru/index.html" lang="ru" hreflang="ru">Русский</a></li><li><a href="../ar/index.html" lang="ar" hreflang="ar">العربية</a></li><li><a href="../it/index.html" lang="it" hreflang="it">Italiano</a></li><li><a href="../es/index.html" lang="es" hreflang="es">Español</a></li><li><a href="../fr/index.html" lang="fr" hreflang="fr">Français</a></li></ul></details>
-    <a class="brand" href="#start" id="brand-link" aria-label="RackRail Solution, to the start">
+    <a class="brand" href="#start" id="brand-link" aria-label="RackRail Solutions, to the start">
       <img class="logo-mark lm-dark" src="../mark-light.png" alt="" width="40" height="40" decoding="async"><img class="logo-mark lm-light" src="../mark.png" alt="" width="40" height="40" decoding="async">
-      <span>RackRail Solution</span>
+      <span>RackRail Solutions</span>
     </a>
     <nav class="main" id="main-nav" aria-label="Main navigation">
       <ul>
@@ -916,7 +954,7 @@ input[type="file"]:hover::file-selector-button{background:var(--accent)}
   <div class="wrap">
     <div class="hero-copy">
       <h1 id="hero-h" data-rotate="Availability starts at the rail.|Travel rails restored to profile.|Smooth running for your high-bay warehouse.|Reprofile instead of replace.">Availability starts at the rail.</h1>
-      <p class="lede">RackRail Solution grinds and surveys the running rails of stacker cranes in high-bay warehouses. Grinding means reconditioning: the running surface is reprofiled, during live operation, within the window your warehouse allows.</p>
+      <p class="lede">RackRail Solutions grinds and surveys the running rails of stacker cranes in high-bay warehouses. Grinding means reconditioning: the running surface is reprofiled, during live operation, within the window your warehouse allows.</p>
       <div class="cta">
         <a class="btn acc mag" href="#kontakt">Make an enquiry <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="link" href="#leistungen">See our services</a>
@@ -940,7 +978,7 @@ input[type="file"]:hover::file-selector-button{background:var(--accent)}
     <div class="svc-core reveal tilt">
       <div><span class="badge">Core service</span><div class="num">01</div><h3>Rail grinding</h3><p>Grinding is reconditioning. Reprofiling is the standard case: corrugation, roll-over and settled joints are removed before they cause noise, vibration and downtime. Semi-automatic grinding machine of our own design, 0.4 to 0.8 mm removal per pass, up to 120 m per day.</p>
       </div>
-      <figure class="shot"><img src="../img/svc-schleifen.webp" srcset="../img/svc-schleifen-s.webp 560w, ../img/svc-schleifen.webp 1000w" sizes="(max-width:860px) 92vw, 40vw" width="1000" height="563" alt="Grinding a steel rail with flying sparks" loading="lazy" decoding="async"></figure>
+      <figure class="shot"><img src="../img/svc-schiene-geschliffen.webp" srcset="../img/svc-schiene-geschliffen-s.webp 330w, ../img/svc-schiene-geschliffen.webp 480w" sizes="(max-width:860px) 92vw, 40vw" width="480" height="640" alt="Freshly ground running rail with a bright running surface" loading="lazy" decoding="async"></figure>
     </div>
     <div class="svc-grid"><div class="svc-card reveal tilt"><div class="num">02</div><h3>Surveying</h3><p>Height and alignment of the rail along the whole aisle. Measurable to 0.1 mm, even a 1 mm deviation over 80 m becomes visible.</p></div><div class="svc-card reveal tilt"><div class="num">03</div><h3>Site supervision</h3><p>Condition analysis, on-site support and acceptance for new builds and conversions, including site coordination.</p></div><div class="svc-card reveal tilt"><div class="num">04</div><h3>Training</h3><p>Hands-on training in grinding and maintaining rail systems, consulting for high-bay warehouses, production and crane systems.</p></div></div>
     <a class="dl" href="../downloads/RackRail-Solution-Services.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg><span>Services overview as PDF<small>1 page, 99 KB</small></span></a>
@@ -961,12 +999,11 @@ input[type="file"]:hover::file-selector-button{background:var(--accent)}
 </section>
 <section class="industries" id="branchen" aria-labelledby="b-h">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="eyebrow">Focus</span><h2 id="b-h">At home in the high-bay warehouse.</h2><p class="lead" style="margin-top:18px">Our specialty is the running rails of stacker cranes in high-bay warehouses. Long aisles, heavy loads, no room for downtime.</p></div>
+    <div class="sec-head reveal"><span class="eyebrow">Focus</span><h2 id="b-h">Running rails of stacker cranes.</h2><p class="lead" style="margin-top:18px">Our specialty is the high-bay warehouse: long aisles, heavy loads, no room for downtime.</p></div>
     <div class="hrl reveal">
       <div class="ph"><img src="../img/branche-hochregal.webp" srcset="../img/branche-hochregal-s.webp 587w, ../img/branche-hochregal.webp 1067w" sizes="(max-width:860px) 92vw, 48vw" width="1067" height="800" alt="Running rail of a stacker crane in a high-bay warehouse aisle" loading="lazy" decoding="async" data-parallax></div>
-      <div class="hrl-points"><div class="p"><b>Stacker cranes</b><span>Running rails of stacker cranes, upper and lower rail.</span></div><div class="p"><b>All profiles</b><span>Rail profiles A65 to A150, regardless of manufacturer.</span></div></div>
+      <div class="hrl-points"><div class="p"><b>Stacker cranes</b><span>Running rails of stacker cranes, upper and lower rail.</span></div><div class="p"><b>All profiles</b><span>Rail profiles A65 to A150, regardless of manufacturer.</span></div><div class="p"><b>Other installations</b><span>Beyond that, we also grind running rails in production, crane systems and plant engineering.</span></div>
     </div>
-    <p class="hrl-more reveal">Beyond that, we also work on running rails in production, crane systems and plant engineering.</p>
   </div>
 </section>
 
@@ -976,7 +1013,7 @@ input[type="file"]:hover::file-selector-button{background:var(--accent)}
     <div class="schaden-grid reveal">
       <figure><img src="../img/schaden-stoss.webp" srcset="../img/schaden-stoss-s.webp 330w, ../img/schaden-stoss.webp 600w" sizes="(max-width:760px) 92vw, 31vw" width="600" height="800" alt="Stepped rail joint with spalling on the running surface" loading="lazy" decoding="async"><figcaption>Stepped rail joint<span class="cap-sub">Impacts and vibration on every pass.</span></figcaption></figure>
       <figure><img src="../img/schaden-lauffl.webp" srcset="../img/schaden-lauffl-s.webp 330w, ../img/schaden-lauffl.webp 600w" sizes="(max-width:760px) 92vw, 31vw" width="600" height="800" alt="Worn and spalled running surface of a travel rail" loading="lazy" decoding="async"><figcaption>Worn running surface<span class="cap-sub">The contact surface loses its shape and the ride turns rough.</span></figcaption></figure>
-      <figure><img src="../img/schaden-laufrad.webp" srcset="../img/schaden-laufrad-s.webp 440w, ../img/schaden-laufrad.webp 800w" sizes="(max-width:760px) 92vw, 31vw" width="800" height="600" alt="Worn travel wheel of a stacker crane with flat spots" loading="lazy" decoding="async"><figcaption>Worn travel wheel<span class="cap-sub">A bad rail destroys the stacker crane's travel wheels.</span></figcaption></figure>
+      <figure><img src="../img/schaden-laufrad.webp" srcset="../img/schaden-laufrad-s.webp 330w, ../img/schaden-laufrad.webp 600w" sizes="(max-width:760px) 92vw, 31vw" width="600" height="800" alt="Worn travel wheel of a stacker crane with flat spots" loading="lazy" decoding="async"><figcaption>Worn travel wheel<span class="cap-sub">A bad rail destroys the stacker crane's travel wheels.</span></figcaption></figure>
     </div>
     <div style="margin-top:28px"><a class="dl" href="../downloads/RackRail-Solution-Richten-Schleifen.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg><span>Straightening &amp; grinding: info sheet (PDF)<small>German document</small></span></a></div>
   </div>
@@ -1007,8 +1044,8 @@ input[type="file"]:hover::file-selector-button{background:var(--accent)}
   <div class="wrap">
     <div class="sec-head reveal"><span class="eyebrow">International</span><h2 id="map-h">From Leverkusen to the world.</h2><p class="lead">High-bay warehouses are everywhere. We go where the rail is.</p></div>
     <div class="map-wrap">
-      <div class="map-stage reveal"><img src="../img/weltkarte.svg" alt="" width="1010" height="440" loading="lazy" decoding="async"><span class="pin home" style="--x:49.9%;--y:53.64%;--d:0.0s"><span>Leverkusen</span></span><span class="pin" style="--x:50.99%;--y:57.27%;--d:0.2s"></span><span class="pin" style="--x:49.31%;--y:57.73%;--d:0.4s"></span><span class="pin" style="--x:47.72%;--y:57.73%;--d:0.6s"></span><span class="pin" style="--x:48.32%;--y:54.09%;--d:0.8s"></span><span class="pin" style="--x:76.14%;--y:65.91%;--d:1.0s"></span><span class="pin" style="--x:66.34%;--y:71.82%;--d:1.2s"></span><span class="pin" style="--x:51.58%;--y:38.41%;--d:1.4s"></span><span class="pin" style="--x:49.6%;--y:48.41%;--d:1.6s"></span><span class="pin" style="--x:18.51%;--y:75.45%;--d:1.8s"></span><span class="pin" style="--x:61.19%;--y:75%;--d:2.0s"></span></div>
-      <div class="map-side reveal"><h3>Jobs completed in, among others</h3><ul class="map-list"><li class=home>Germany</li><li>Austria</li><li>Switzerland</li><li>France</li><li>Belgium</li><li>Denmark</li><li>Sweden</li><li>China</li><li>Pakistan</li><li>Mexico</li><li>Qatar</li></ul><p style="margin-top:18px">One team, one machine, one van. That puts us in Scandinavia in two days and overseas within a week, with customs and site safety briefing handled on location.</p><p class="note">Map schematic. Other countries on request.</p></div>
+      <div class="map-stage reveal" data-map="../img/weltkarte-interaktiv.svg"><img class="map-fallback" src="../img/weltkarte.svg" alt="" width="1010" height="440" loading="lazy" decoding="async"><span class="pin home" style="--x:49.9%;--y:53.64%;--d:0.0s"><span>Leverkusen</span></span><span class="pin" style="--x:50.99%;--y:57.27%;--d:0.2s"></span><span class="pin" style="--x:49.31%;--y:57.73%;--d:0.4s"></span><span class="pin" style="--x:47.72%;--y:57.73%;--d:0.6s"></span><span class="pin" style="--x:48.32%;--y:54.09%;--d:0.8s"></span><span class="pin" style="--x:76.14%;--y:65.91%;--d:1.0s"></span><span class="pin" style="--x:66.34%;--y:71.82%;--d:1.2s"></span><span class="pin" style="--x:51.58%;--y:38.41%;--d:1.4s"></span><span class="pin" style="--x:49.6%;--y:48.41%;--d:1.6s"></span><span class="pin" style="--x:18.51%;--y:75.45%;--d:1.8s"></span><span class="pin" style="--x:61.19%;--y:75%;--d:2.0s"></span><div class="map-panel" hidden data-dist="Distance from Leverkusen: approx. {km} km. Projects on stacker crane running rails." data-home="Headquarters in Leverkusen. Every project starts here."><b class="mp-name"></b><p class="mp-text"></p><button type="button" class="map-back">← Back to world map</button></div></div>
+      <div class="map-side reveal"><h3>Jobs completed in, among others</h3><ul class="map-list"><li class=home><button type="button" data-c="de" aria-pressed="false">Germany</button></li><li><button type="button" data-c="at" aria-pressed="false">Austria</button></li><li><button type="button" data-c="ch" aria-pressed="false">Switzerland</button></li><li><button type="button" data-c="fr" aria-pressed="false">France</button></li><li><button type="button" data-c="be" aria-pressed="false">Belgium</button></li><li><button type="button" data-c="dk" aria-pressed="false">Denmark</button></li><li><button type="button" data-c="se" aria-pressed="false">Sweden</button></li><li><button type="button" data-c="cn" aria-pressed="false">China</button></li><li><button type="button" data-c="pk" aria-pressed="false">Pakistan</button></li><li><button type="button" data-c="mx" aria-pressed="false">Mexico</button></li><li><button type="button" data-c="qa" aria-pressed="false">Qatar</button></li></ul><p style="margin-top:18px">One team, one machine, one van. That puts us in Scandinavia in two days and overseas within a week, with customs and site safety briefing handled on location.</p><p class="note">Map schematic. Other countries on request. Tap a country to zoom in.</p></div>
     </div>
   </div>
 </section>
@@ -1034,7 +1071,7 @@ input[type="file"]:hover::file-selector-button{background:var(--accent)}
     <div class="coupon reveal">
       <div class="left">
         <address class="addr">
-          <div class="row"><div><span class="k">Company</span><span class="v">RackRail Solution</span></div></div>
+          <div class="row"><div><span class="k">Company</span><span class="v">RackRail Solutions</span></div></div>
           <div class="row"><div><span class="k">Address</span><span class="v">Heinrichstraße 9-23, 51373 Leverkusen, Germany</span></div></div>
           <div class="row"><div><span class="k">E-mail</span><span class="v" id="c-mail">info@rackrail-solution.de</span></div><button class="copy" type="button" data-copy="c-mail">Copy</button></div>
         </address>
@@ -1088,7 +1125,7 @@ input[type="file"]:hover::file-selector-button{background:var(--accent)}
     <h2>Legal notice (Impressum)</h2>
     <p>Information required under Section 5 of the German Digital Services Act (DDG). The German version is authoritative.</p>
     <h3>Provider</h3>
-    <p>RRS Rack Rail Solutions GmbH<br>Brand: RackRail Solution<br>Heinrichstraße 9-23<br>51373 Leverkusen<br>Germany</p>
+    <p>RRS Rack Rail Solutions GmbH<br>Brand: RackRail Solutions<br>Heinrichstraße 9-23<br>51373 Leverkusen<br>Germany</p>
     <h3>Represented by</h3>
     <p>the managing director Robert Wangen</p>
     <h3>Contact</h3>
@@ -1114,7 +1151,7 @@ input[type="file"]:hover::file-selector-button{background:var(--accent)}
     <p>Version: 27 November 2026. The German version is authoritative.</p>
 
     <h3>1. Controller</h3>
-    <p>RRS Rack Rail Solutions GmbH (RackRail Solution)<br>represented by the managing director Robert Wangen<br>Heinrichstraße 9-23, 51373 Leverkusen, Germany<br>E-mail: info@rackrail-solution.de</p>
+    <p>RRS Rack Rail Solutions GmbH (RackRail Solutions)<br>represented by the managing director Robert Wangen<br>Heinrichstraße 9-23, 51373 Leverkusen, Germany<br>E-mail: info@rackrail-solution.de</p>
     <p>No data protection officer has been appointed, as the legal requirements for this are not met.</p>
 
     <h3>2. At a glance: what this website does not do</h3>
@@ -1170,8 +1207,8 @@ input[type="file"]:hover::file-selector-button{background:var(--accent)}
     <div class="foot-mark" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="xMinYMax meet"><path fill="currentColor" d="M8 100H92V94L60 86V32H75A6 6 0 0 0 81 26V10A10 10 0 0 0 71 0H29A10 10 0 0 0 19 10V26A6 6 0 0 0 25 32H40V86L8 94Z"/></svg><svg viewBox="0 0 100 100" preserveAspectRatio="xMinYMax meet"><path fill="currentColor" d="M8 100H92V94L60 86V32H75A6 6 0 0 0 81 26V10A10 10 0 0 0 71 0H29A10 10 0 0 0 19 10V26A6 6 0 0 0 25 32H40V86L8 94Z"/></svg><svg viewBox="0 0 100 100" preserveAspectRatio="xMinYMax meet"><path fill="currentColor" d="M8 100H92V94L60 86V32H75A6 6 0 0 0 81 26V10A10 10 0 0 0 71 0H29A10 10 0 0 0 19 10V26A6 6 0 0 0 25 32H40V86L8 94Z"/></svg><svg viewBox="0 0 100 100" preserveAspectRatio="xMinYMax meet"><path fill="currentColor" d="M8 100H92V94L60 86V32H75A6 6 0 0 0 81 26V10A10 10 0 0 0 71 0H29A10 10 0 0 0 19 10V26A6 6 0 0 0 25 32H40V86L8 94Z"/></svg><svg viewBox="0 0 100 100" preserveAspectRatio="xMinYMax meet"><path fill="currentColor" d="M8 100H92V94L60 86V32H75A6 6 0 0 0 81 26V10A10 10 0 0 0 71 0H29A10 10 0 0 0 19 10V26A6 6 0 0 0 25 32H40V86L8 94Z"/></svg></div>
     <div class="foot-top">
       <div class="foot-brand">
-        <a class="brand" href="#start" aria-label="RackRail Solution">
-          <img class="logo-full lf-light" src="../logo-full.png" alt="RackRail Solution" width="900" height="389" loading="lazy" decoding="async"><img class="logo-full lf-dark" src="../logo-full-light.png" alt="RackRail Solution" width="900" height="389" loading="lazy" decoding="async">
+        <a class="brand" href="#start" aria-label="RackRail Solutions">
+          <img class="logo-full lf-light" src="../logo-full.png" alt="RackRail Solutions" width="900" height="389" loading="lazy" decoding="async"><img class="logo-full lf-dark" src="../logo-full-light.png" alt="RackRail Solutions" width="900" height="389" loading="lazy" decoding="async">
         </a>
         <p>Heinrichstraße 9-23, 51373 Leverkusen, Germany</p>
       </div>
@@ -1201,7 +1238,7 @@ input[type="file"]:hover::file-selector-button{background:var(--accent)}
       </div>
     </div>
     <div class="foot-bottom">
-      <div>© <span id="year">2026</span> RackRail Solution · Leverkusen</div>
+      <div>© <span id="year">2026</span> RackRail Solutions · Leverkusen</div>
       <ul>
         <li><a href="#impressum">Legal notice</a></li>
         <li><a href="#datenschutz">Privacy</a></li>
@@ -1220,7 +1257,7 @@ input[type="file"]:hover::file-selector-button{background:var(--accent)}
 </button>
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"LocalBusiness","name":"RackRail Solution","legalName":"RRS Rack Rail Solutions GmbH","description":"Grinding and surveying of running rails for stacker cranes in high-bay warehouses. Reprofiling during live operation.","sameAs":["https://www.instagram.com/rackrailsolution","https://www.facebook.com/rackrailsolution","https://www.linkedin.com/company/rackrailsolution","https://www.tiktok.com/@rackrailsolution"],"email":"info@rackrail-solution.de","foundingDate":"2026","address":{"@type":"PostalAddress","streetAddress":"Heinrichstraße 9-23","postalCode":"51373","addressLocality":"Leverkusen","addressCountry":"DE"},"areaServed":["DE","AT","CH","BE","NL","FR","DK","SE"],"knowsAbout":["Rail grinding","Stacker cranes","High-bay warehouses","Crane runways"]}
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"RackRail Solutions","legalName":"RRS Rack Rail Solutions GmbH","description":"Grinding and surveying of running rails for stacker cranes in high-bay warehouses. Reprofiling during live operation.","sameAs":["https://www.instagram.com/rackrailsolution","https://www.facebook.com/rackrailsolution","https://www.linkedin.com/company/rackrailsolution","https://www.tiktok.com/@rackrailsolution"],"email":"info@rackrail-solution.de","foundingDate":"2026","address":{"@type":"PostalAddress","streetAddress":"Heinrichstraße 9-23","postalCode":"51373","addressLocality":"Leverkusen","addressCountry":"DE"},"areaServed":["DE","AT","CH","BE","NL","FR","DK","SE"],"knowsAbout":["Rail grinding","Stacker cranes","High-bay warehouses","Crane runways"]}
 </script>
 
 <script src="../vendor/lenis.min.js" defer></script>
@@ -1241,7 +1278,7 @@ input[type="file"]:hover::file-selector-button{background:var(--accent)}
   fr:{imp:"Mentions légales",ds:"Confidentialité",menuOpen:"Ouvrir le menu",menuClose:"Fermer le menu",copied:"Copié",marked:"Sélectionné",copy:"Copier",blocked:"La demande n'a pas pu être envoyée.",fill:"Veuillez renseigner le nom, l'e-mail et une courte description.",mail:"Veuillez saisir une adresse e-mail valide.",consent:"Veuillez confirmer la politique de confidentialité.",sending:"Envoi en cours …",send:"Envoyer la demande",ok:"Merci, votre demande est bien arrivée. Nous vous répondrons au plus vite.",fail:"Échec de l'envoi.",attach:" Veuillez joindre les fichiers sélectionnés ({n}) à l'e-mail.",mailto:"Votre messagerie s'ouvre avec la demande prête, il ne reste qu'à cliquer sur Envoyer.{a} Si rien ne s'ouvre : envoyez le texte à info@rackrail-solution.de.",subject:"Demande rails : ",w:"Largeur du champignon 65 mm",h:"Hauteur 153 mm",dot:","}};
   var T=TT[LANG]||TT.de;window.RR_T=T;
   var home=document.getElementById("view-home");
-  var views={impressum:document.getElementById("view-impressum"),datenschutz:document.getElementById("view-datenschutz")};
+  var views={};document.querySelectorAll("section.legal-view[id^=view-]").forEach(function(v){views[v.id.slice(5)]=v;});
   var navLinks=document.querySelectorAll("[data-nav]");
   var hdr=document.querySelector("header.top");
   function setHH(){document.documentElement.style.setProperty("--hh",hdr.offsetHeight+"px");}
@@ -1254,7 +1291,7 @@ input[type="file"]:hover::file-selector-button{background:var(--accent)}
     Object.keys(views).forEach(function(k){views[k].hidden=(k!==h);});
     home.hidden=!!legal;
     var bar=document.getElementById("mbar");if(bar){bar.hidden=!!legal;}
-    if(legal){window.scrollTo(0,0);document.title=(h==="impressum"?T.imp:T.ds)+" · RackRail Solution";}
+    if(legal){window.scrollTo(0,0);document.title=(legal.getAttribute("data-title")||(h==="impressum"?T.imp:T.ds))+" · RackRail Solutions";}
     else{
       document.title=baseTitle;
       if(h&&h!=="start"){var el=document.getElementById(h);if(el){el.scrollIntoView();}}
